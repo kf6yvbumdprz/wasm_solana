@@ -28,8 +28,6 @@ test_utils_solana = "0.1" # replace with the latest version
 | Feature          | Description                                                                 |
 | ---------------- | --------------------------------------------------------------------------- |
 | `test_validator` | Enables the `test_validator` feature for the `solana_test_validator` crate. |
-| `ssr`            | Enables the `ssr` feature for the `test_utils` crate.                       |
-| `js`             | Enables the `js` feature for the `test_utils` crate.                        |
 
 ## Usage
 
