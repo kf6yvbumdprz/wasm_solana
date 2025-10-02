@@ -29,15 +29,15 @@ jobs:
 
       - name: install nightly rustfmt
         run: rustup toolchain install nightly --component rustfmt
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: lint clippy
         run: lint:clippy
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: lint formatting
         run: lint:format
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
   # docs:
   #   timeout-minutes: 60
@@ -71,27 +71,27 @@ jobs:
 
       - name: test `memory_wallet` with `ssr`
         run: cargo test_memory_wallet_ssr
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: test `memory_wallet` with `docs`
         run: cargo test_memory_wallet_docs
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: test `wasm_client_solana` with `ssr`
         run: cargo test_wasm_client_solana_ssr
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: test `wasm_client_solana` with `docs`
         run: cargo test_wasm_client_solana_docs
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: test `test_utils_solana` with `ssr` and `test_validator`
         run: cargo test_streams
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: test `example_client`
         run: cargo test_example_client
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: test `wasm` with background validator
         env:
@@ -99,7 +99,7 @@ jobs:
         run: |
           rustup target add wasm32-unknown-unknown
           test:validator
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
   coverage:
     timeout-minutes: 60
@@ -115,7 +115,7 @@ jobs:
 
       - name: coverage `memory_wallet_ssr`
         run: cargo coverage_memory_wallet_ssr
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       # - name: coverage `memory_wallet_docs`
       #   run: cargo +nightly coverage_memory_wallet_docs
@@ -123,7 +123,7 @@ jobs:
 
       - name: coverage `wasm_client_solana_ssr`
         run: cargo coverage_wasm_client_solana_ssr
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       # - name: coverage `wasm_client_solana_docs`
       #   run: cargo +nightly coverage_wasm_client_solana_docs
@@ -131,15 +131,15 @@ jobs:
 
       - name: coverage `streams`
         run: cargo coverage_streams
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: coverage `example_client`
         run: cargo coverage_example_client
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: coverage `codecov_report`
         run: cargo coverage_codecov_report
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: upload coverage
         if: ${{ github.actor != 'dependabot[bot]' }}
@@ -163,17 +163,17 @@ jobs:
 
       - name: build
         run: cargo build --locked
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: build all features
         run: build:all
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
       - name: build wasm
         env:
           RUSTFLAGS: '--cfg getrandom_backend="wasm_js"'
         run: cargo build -p wasm_client_solana --target wasm32-unknown-unknown
-        shell: devenv shell bash -- -e {0}
+        shell: devenv shell --clean="__IGNORE" bash -- -e {0}
 
   release:
     permissions:
