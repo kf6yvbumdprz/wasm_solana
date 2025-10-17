@@ -73,7 +73,7 @@ solana-message = { default-features = false, version = "^2.4" }
 solana-nonce = { default-features = false, version = "^2" }
 solana-program = { default-features = false, version = "^2" }
 solana-program-option = { default-features = false, version = "^2" }
-solana-program-pack = { default-features = false, version = "^2" }
+solana-program-pack = { default-features = false, version = "^3" }
 solana-program-runtime = { default-features = false, version = "^2" }
 solana-program-test = { default-features = false, version = "^2" }
 solana-pubkey = { version = "2", default-features = false }
